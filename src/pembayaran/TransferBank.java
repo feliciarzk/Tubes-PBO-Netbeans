@@ -8,7 +8,6 @@ package pembayaran;
  *
  * @author LOQ
  */
-package pembayaran;
 
 public class TransferBank implements Pembayaran {
 

@@ -8,8 +8,6 @@ package pembayaran;
  *
  * @author LOQ
  */
-package pembayaran;
-
 import pesanan.Pesanan;
 import java.util.Date;
 import java.util.ArrayList;
