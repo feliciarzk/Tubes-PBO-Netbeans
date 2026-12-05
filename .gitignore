@@ -1,0 +1,8 @@
+/build/
+/dist/
+/nbproject/private/
+/web/uploads/
+*.class
+*.war
+.DS_Store
+Thumbs.db
