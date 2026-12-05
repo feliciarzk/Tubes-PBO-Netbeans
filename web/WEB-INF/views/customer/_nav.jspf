@@ -1,0 +1,96 @@
+<%@ page import="swash.profil.User" %>
+<%
+    String ctxNav = request.getContextPath();
+    User navUser = (User) session.getAttribute("user");
+    String uriNav = request.getRequestURI();
+    String activeMenu = "dashboard";
+    if (uriNav.contains("order-create")) activeMenu = "buat";
+    else if (uriNav.contains("orders") || uriNav.contains("order-detail")) activeMenu = "pesanan";
+    else if (uriNav.contains("schedule")) activeMenu = "jadwal";
+    else if (uriNav.contains("payments")) activeMenu = "pembayaran";
+    else if (uriNav.contains("profile")) activeMenu = "profil";
+    String custName = (navUser != null && navUser.getName() != null && !navUser.getName().isEmpty())
+            ? navUser.getName() : "Pengguna";
+    String navInitial = custName.substring(0, 1).toUpperCase();
+%>
+<aside class="sidebar">
+    <a href="<%= ctxNav %>/" class="admin-brand" aria-label="SWASH">
+        <svg class="brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M24 3C19 11 8 20 8 30a16 16 0 0 0 32 0C40 20 29 11 24 3Z" fill="currentColor"/>
+            <path d="M30 17c-2 4-8 7-8 13 0 4 3 7 7 7 3 0 5-2 6-5" stroke="white" stroke-width="3" stroke-linecap="round"/>
+            <path d="M17 26c-2 2-3 5-2 8 1 4 5 7 10 7" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-copy"><strong>SWASH</strong><small>Laundry Service</small></span>
+    </a>
+
+    <p class="sidebar-label">MENU</p>
+    <nav class="sidebar-nav">
+        <a href="<%= ctxNav %>/customer/dashboard" class="sidebar-link <%= "dashboard".equals(activeMenu) ? "active" : "" %>">Dashboard</a>
+        <a href="<%= ctxNav %>/customer/pesanan/buat" class="sidebar-link <%= "buat".equals(activeMenu) ? "active" : "" %>">Buat Pesanan</a>
+        <a href="<%= ctxNav %>/customer/pesanan" class="sidebar-link <%= "pesanan".equals(activeMenu) ? "active" : "" %>">Pesanan Saya</a>
+        <a href="<%= ctxNav %>/customer/jadwal-pickup" class="sidebar-link <%= "jadwal".equals(activeMenu) ? "active" : "" %>">Antar Jemput</a>
+        <a href="<%= ctxNav %>/customer/pembayaran" class="sidebar-link <%= "pembayaran".equals(activeMenu) ? "active" : "" %>">Pembayaran</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="account" data-account>
+            <button type="button" class="admin-profile account-trigger" aria-haspopup="menu" aria-expanded="false">
+                <div class="profile-avatar"><%= navInitial %></div>
+                <div><strong><%= custName %></strong><small>Pelanggan</small></div>
+                <svg class="account-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+            </button>
+
+            <div class="account-menu" role="menu" hidden>
+                <a href="<%= ctxNav %>/customer/profil" role="menuitem">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                    Profil
+                </a>
+
+                <form method="POST" action="<%= ctxNav %>/logout">
+                    <button type="submit" role="menuitem">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>
+                        Keluar
+                    </button>
+                </form>
+
+                <button type="button" role="menuitem" class="danger" data-delete>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+                    Hapus akun
+                </button>
+            </div>
+
+            <dialog class="account-dialog">
+                <form method="POST" action="<%= ctxNav %>/customer/akun/hapus">
+                    <h3>Hapus akun?</h3>
+                    <p>Akun dan datanya dihapus permanen dan tidak bisa dikembalikan. Masukkan password untuk melanjutkan.</p>
+                    <input type="password" name="password" placeholder="Password" autocomplete="current-password" required>
+                    <div class="account-dialog-actions">
+                        <button type="button" class="btn btn-ghost btn-sm" data-close>Batal</button>
+                        <button type="submit" class="btn btn-danger btn-sm">Hapus akun</button>
+                    </div>
+                </form>
+            </dialog>
+        </div>
+
+        <script>
+            document.querySelectorAll('[data-account]').forEach(box => {
+                const trigger = box.querySelector('.account-trigger');
+                const menu = box.querySelector('.account-menu');
+                const dialog = box.querySelector('.account-dialog');
+                const setOpen = open => {
+                    menu.hidden = !open;
+                    trigger.setAttribute('aria-expanded', open);
+                };
+
+                trigger.addEventListener('click', e => { e.stopPropagation(); setOpen(menu.hidden); });
+                menu.addEventListener('click', e => e.stopPropagation());
+                document.addEventListener('click', () => setOpen(false));
+                document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+
+                box.querySelector('[data-delete]').addEventListener('click', () => { setOpen(false); dialog.showModal(); });
+                dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+            });
+        </script>
+        <a class="back-home" href="<%= ctxNav %>/">Kembali ke halaman utama</a>
+    </div>
+</aside>
