@@ -184,7 +184,7 @@
                 var f = input.files && input.files[0];
                 img.hidden = true; warn.hidden = true;
                 if (!f) return;
-                if (!/^image\
+                if (!/^image\//.test(f.type)) { warn.textContent = 'File harus berupa gambar (JPG atau PNG).'; warn.hidden = false; input.value = ''; return; }
                 if (f.size > 2 * 1024 * 1024) { warn.textContent = 'Ukuran gambar maksimal 2 MB.'; warn.hidden = false; input.value = ''; return; }
                 var url = URL.createObjectURL(f);
                 img.onload = function () { URL.revokeObjectURL(url); };
