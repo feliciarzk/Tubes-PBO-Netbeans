@@ -1,0 +1,32 @@
+<%@ page import="java.util.*, profil.User, profil.Admin, profil.Driver, pesanan.Pesanan, pesanan.StatusPesanan, pesanan.Layanan, pembayaran.Tagihan, driver.Tugas, driver.TugasAntar, driver.TugasJemput, util.H, util.Ui" %>
+<% Driver me = (Driver) session.getAttribute("user"); %>
+<%
+    String ctx = request.getContextPath();
+    String flashOk = (String) session.getAttribute("flashOk");
+    String flashErr = (String) session.getAttribute("flashErr");
+    session.removeAttribute("flashOk");
+    session.removeAttribute("flashErr");
+%>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= H.e(pageTitle) %> | SWASH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="<%= ctx %>/css/driver.css">
+</head>
+<body>
+<header class="driver-bar"><div class="driver-wrap"><div>
+    <div class="driver-brand"><svg class="driver-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path class="drop" d="M24 3C19 11 8 20 8 30a16 16 0 0 0 32 0C40 20 29 11 24 3Z"/>
+                        <path class="curl" d="M30 17c-2 4-8 7-8 13 0 4 3 7 7 7 3 0 5-2 6-5"/>
+                        <path class="curl" d="M17 26c-2 2-3 5-2 8 1 4 5 7 10 7"/>
+                    </svg> SWASH Driver</div>
+    <div class="driver-hello">Halo, <%= H.e(me.getNama().split(" ")[0]) %></div>
+</div></div></header>
+<main class="driver-wrap">
+<% if (flashOk != null) { %><div class="flash"><%= H.e(flashOk) %></div><% } %>
+<% if (flashErr != null) { %><div class="flash" role="alert"><%= H.e(flashErr) %></div><% } %>

@@ -1,0 +1,56 @@
+<%@ page import="java.util.*, profil.User, profil.Customer, pesanan.Pesanan, pesanan.StatusPesanan, pembayaran.Tagihan, driver.Tugas, util.H, util.Ui" %>
+<%
+    Customer me = (Customer) session.getAttribute("user");
+    String ctx = request.getContextPath();
+    String flashOk = (String) session.getAttribute("flashOk");
+    String flashErr = (String) session.getAttribute("flashErr");
+    session.removeAttribute("flashOk");
+    session.removeAttribute("flashErr");
+%>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= H.e(pageTitle) %> | SWASH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<%= ctx %>/css/admin.css">
+    <link rel="stylesheet" href="<%= ctx %>/css/customer.css">
+</head>
+<body>
+<div class="admin-layout">
+    <aside class="sidebar">
+        <a href="<%= ctx %>/customer/dashboard" class="admin-brand" aria-label="SWASH">
+            <svg class="brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M24 3C19 11 8 20 8 30a16 16 0 0 0 32 0C40 20 29 11 24 3Z" fill="currentColor"/>
+                <path d="M30 17c-2 4-8 7-8 13 0 4 3 7 7 7 3 0 5-2 6-5" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                <path d="M17 26c-2 2-3 5-2 8 1 4 5 7 10 7" stroke="white" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span class="brand-copy"><strong>SWASH</strong><small>Laundry Service</small></span>
+        </a>
+        <p class="sidebar-label">MENU</p>
+        <nav class="sidebar-nav">
+        <% String[][] menu = {{"dashboard","Dashboard"},{"pesanan/baru","Buat Pesanan"},{"pesanan","Pesanan Saya"},{"antar-jemput","Antar Jemput"},{"tagihan","Pembayaran"}};
+           for (String[] m : menu) { %>
+            <a href="<%= ctx %>/customer/<%= m[0] %>" class="sidebar-link <%= menuAktif.equals(m[0]) ? "active" : "" %>"><%= m[1] %></a>
+        <% } %>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="account" data-account>
+                <button type="button" class="admin-profile account-trigger" aria-haspopup="menu" aria-expanded="false">
+                    <div class="profile-avatar">P</div>
+                    <div><strong>Pelanggan</strong><small>Pelanggan</small></div>
+                    <svg class="account-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+                </button>
+                <div class="account-menu" role="menu" hidden>
+                    <a href="<%= ctx %>/profil" role="menuitem">Profil</a>
+                    <a href="<%= ctx %>/logout" role="menuitem">Keluar</a>
+                </div>
+            </div>
+            <a href="<%= ctx %>/" class="back-home">Kembali ke halaman utama</a>
+        </div>
+    </aside>
+    <main class="admin-main">
+    <% if (flashOk != null) { %><div class="flash" role="status"><%= H.e(flashOk) %></div><% } %>
+    <% if (flashErr != null) { %><div class="profile-alert error" role="alert"><%= H.e(flashErr) %></div><% } %>

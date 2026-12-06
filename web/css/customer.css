@@ -1,3 +1,5 @@
+/* ===== A. GLOBAL ===== */
+
 :where(:root) {
     --navy: #14304a;
     --teal: #0a9e9b;
@@ -18,6 +20,7 @@
     display: none !important;
 }
 
+/* ---------- Pengaman SVG (ikon/ceklis tidak bisa jadi raksasa) ---------- */
 :where(.admin-main, .sw-shell) svg {
     width: 20px;
     height: 20px;
@@ -25,6 +28,9 @@
     flex-shrink: 0;
 }
 
+/* ===== B. KOMPONEN UMUM ===== */
+
+/* Tombol */
 :where(.admin-main .btn) {
     display: inline-flex;
     align-items: center;
@@ -71,6 +77,7 @@
     height: 16px;
 }
 
+/* Badge status */
 :where(.admin-main .order-status) {
     display: inline-block;
     padding: 4px 10px;
@@ -117,6 +124,7 @@
     color: #17653c;
 }
 
+/* Badge terlambat */
 .late-text {
     display: block;
     color: #c0392b;
@@ -134,6 +142,7 @@
     color: #c0392b;
 }
 
+/* Detail pesanan */
 :where(.admin-main .detail-list) {
     display: flex;
     flex-direction: column;
@@ -168,6 +177,7 @@
     font-weight: 600;
 }
 
+/* Catatan, flash, link aksi */
 :where(.admin-main .demo-note) {
     margin: 16px 0 0;
     font-size: 12.5px;
@@ -194,6 +204,7 @@
     text-decoration: underline;
 }
 
+/* Link aksi berbentuk tombol (mis. "Laporkan driver") */
 :where(.admin-main button.text-action) {
     background: none;
     border: 0;
@@ -206,6 +217,7 @@
     color: #a12d25;
 }
 
+/* Tabel riwayat */
 :where(.admin-main .table-responsive) {
     overflow-x: auto;
 }
@@ -239,6 +251,7 @@
     color: var(--navy);
 }
 
+/* Footer */
 :where(.admin-main .admin-footer) {
     display: flex;
     flex-wrap: wrap;
@@ -249,6 +262,9 @@
     color: var(--muted);
 }
 
+/* ===== C. HALAMAN ===== */
+
+/* ---------- Ringkasan pesanan ---------- */
 .order-summary {
     display: flex;
     align-items: center;
@@ -279,6 +295,7 @@
     color: var(--muted);
 }
 
+/* ---------- Pelacak pesanan ---------- */
 .tracker {
     list-style: none;
     display: flex;
@@ -388,6 +405,7 @@
     }
 }
 
+/* ---------- Tagihan ---------- */
 .bill-card {
     margin-top: 20px;
     padding: 18px;
@@ -417,6 +435,7 @@
     line-height: 1.2;
 }
 
+/* ---------- Driver ---------- */
 .driver-card {
     margin-top: 20px;
     display: flex;
@@ -468,6 +487,7 @@
     }
 }
 
+/* ---------- Peta ---------- */
 .map-box {
     height: 320px;
     border: 1px solid var(--border);
@@ -477,6 +497,7 @@
     z-index: 0;
 }
 
+/* Penanda di peta: hijau = driver, merah = tujuan */
 .map-pin {
     display: block;
     box-sizing: border-box;
@@ -501,6 +522,7 @@
     }
 }
 
+/* ---------- Antar jemput: kartu pesanan, notice, estimasi ---------- */
 .trip-card {
     margin-bottom: 20px;
 }
@@ -623,6 +645,7 @@
     font-size: .9rem;
 }
 
+/* ---------- Antar jemput: laporan driver ---------- */
 .report-dialog {
     position: fixed;
     inset: 0;
@@ -653,6 +676,7 @@
     color: var(--navy);
 }
 
+/* dropdown & isian tanpa border: garis tipis dari bayangan, teal saat difokus */
 .report-form select,
 .report-form textarea {
     box-sizing: border-box;
@@ -712,6 +736,7 @@
     z-index: 1000;
 }
 
+/* ---------- Buat pesanan ---------- */
 .order-form {
     display: grid;
     gap: 16px;
@@ -776,6 +801,7 @@
     font-size: 13px;
 }
 
+/* kolom isian: tanpa border, garis tipis dari bayangan, teal saat difokus */
 .order-form .field input,
 .order-form .field textarea,
 .order-form .dd-trigger {
@@ -816,6 +842,7 @@
     resize: vertical;
 }
 
+/* dropdown jam dan kalender tanggal */
 .order-form .dd {
     position: relative;
 }
@@ -1009,6 +1036,7 @@
     }
 }
 
+/* ---------- Pembayaran ---------- */
 .bill-row {
     display: flex;
     flex-wrap: wrap;
@@ -1160,6 +1188,7 @@
     letter-spacing: .04em;
 }
 
+/* Jendela konfirmasi bayar */
 body.modal-open {
     overflow: hidden;
 }
@@ -1317,6 +1346,7 @@ body.modal-open {
     gap: 8px;
 }
 
+/* ---------- Profil (kelas kartu dari admin.css: profile-card, form-group, btn-save) ---------- */
 .profile-note {
     margin: -10px 0 22px;
     font-size: 13px;
@@ -1347,6 +1377,7 @@ body.modal-open {
     font-size: 13px;
 }
 
+/* ---------- Notifikasi (lonceng di header) ---------- */
 .notif {
     position: relative;
 }
@@ -1440,6 +1471,7 @@ body.modal-open {
     color: #d97706;
 }
 
+/* ---------- Menu akun (avatar + nama di sidebar) ---------- */
 .account {
     position: relative;
 }
@@ -1605,6 +1637,9 @@ body.modal-open {
     filter: brightness(.94);
 }
 
+/* ===== D. LEGACY (cek dulu, hapus kalau tidak dipakai) ===== */
+
+/* Kartu layanan: bagian "Mau Cuci Apa Hari Ini?" di dashboard sudah dihapus */
 .service-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -1629,6 +1664,8 @@ body.modal-open {
 .service-card span { color: var(--muted); font-size: 13px; }
 .service-card .service-cta { margin-top: auto; padding-top: 8px; color: var(--teal-dark); font-weight: 600; }
 
+/* Sistem lama berawalan .sw- */
+/* ---------- Kerangka ---------- */
 .sw-shell {
     display: grid;
     grid-template-columns: 250px 1fr;
@@ -1746,6 +1783,7 @@ body.modal-open {
     color: var(--navy);
 }
 
+/* ---------- Panel ---------- */
 .sw-panel {
     background: var(--white);
     border: 1px solid var(--border);
@@ -1767,6 +1805,7 @@ body.modal-open {
     background: var(--teal-light);
 }
 
+/* ---------- Form ---------- */
 .sw-form {
     max-width: 820px;
 }
@@ -1869,6 +1908,7 @@ body.modal-open {
     gap: 10px;
 }
 
+/* ---------- Tombol ---------- */
 .sw-btn {
     font: inherit;
     font-weight: 600;
@@ -1900,6 +1940,7 @@ body.modal-open {
     outline-offset: 2px;
 }
 
+/* ---------- Alert ---------- */
 .sw-alert {
     padding: 12px 16px;
     border-radius: var(--radius-sm);
@@ -1916,6 +1957,7 @@ body.modal-open {
     color: #9b2c24;
 }
 
+/* ---------- Tabel & badge ---------- */
 .sw-table-wrap {
     overflow-x: auto;
 }
@@ -1980,6 +2022,7 @@ body.modal-open {
     color: #17653c;
 }
 
+/* ---------- Langkah status (detail pesanan) ---------- */
 .sw-steps {
     list-style: none;
     margin: 0;
@@ -2032,6 +2075,7 @@ body.modal-open {
     color: var(--teal);
 }
 
+/* ---------- Detail, jadwal, pembayaran ---------- */
 .sw-total {
     font-size: 24px;
     font-weight: 700;
@@ -2124,6 +2168,7 @@ body.modal-open {
     justify-items: center;
 }
 
+/* ---------- Responsive ---------- */
 @media (max-width: 860px) {
     .sw-shell {
         grid-template-columns: 1fr;
@@ -2148,3 +2193,46 @@ body.modal-open {
         grid-template-columns: 1fr;
     }
 }
+.pay-note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 12px 0;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fff4dd;
+    color: #8a5a00;
+    font-size: 13px;
+}
+
+.profile-stack {
+    display: grid;
+    gap: 20px;
+}
+
+.profile-note {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.form-group input[readonly] {
+    background: #f1f6f6;
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+
+/* ---------- Hapus akun ---------- */
+.danger-card { grid-column: 1 / -1; }
+.btn-danger { width: fit-content; padding: 10px 20px; border: 0; border-radius: 12px; background: #e11d48; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.btn-danger:hover { background: #be123c; }
+.trip-card .map-box, .panel > .map-box { margin-top: 10px; }

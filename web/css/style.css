@@ -29,6 +29,7 @@ section { padding: 80px 0; }
 
 .container { max-width: 1120px; }
 
+/* NAVBAR */
 .navbar-swash {
     padding: 14px 0;
     background: #fff;
@@ -54,6 +55,7 @@ section { padding: 80px 0; }
 
 .hm-nav-actions { display: flex; align-items: center; gap: 10px; padding: 12px 0 4px; }
 
+/* TOMBOL (bentuk pill) */
 .btn-swash, .btn-line {
     display: inline-block;
     padding: 12px 26px;
@@ -69,6 +71,7 @@ section { padding: 80px 0; }
 .btn-line { color: var(--navy); border: 2px solid var(--border); }
 .btn-line:hover { color: var(--teal-dark); border-color: var(--teal); }
 
+/* LANDING PAGE */
 a:focus-visible,
 .hm-faq .accordion-button:focus-visible {
     outline: 3px solid rgba(10, 158, 155, 0.45);
@@ -356,6 +359,7 @@ a:focus-visible,
     .hm-chip { animation: none; }
 }
 
+/* HALAMAN LOGIN & DAFTAR */
 .auth-page {
     min-height: 100vh;
     display: flex;
