@@ -31,7 +31,8 @@
         <% } else if (jemput && p.getStatus() == StatusPesanan.MENUNGGU_PICKUP) { %>
             <input type="hidden" name="aksi" value="berat">
             <label class="field-label" for="berat<%= t.getId() %>">Berat (kg)</label>
-            <input class="input" id="berat<%= t.getId() %>" type="number" step="0.1" min="0.1" name="berat" required>
+            <input class="input" id="berat<%= t.getId() %>" type="number" step="0.1" min="0.1" name="berat" data-harga="<%= p.getLayanan().getHargaPerKg() %>" required>
+            <div class="total-box"><div><small>Estimasi harga (<%= H.rp(p.getLayanan().getHargaPerKg()) %>/kg)</small><strong id="estimasi<%= t.getId() %>">-</strong></div></div>
             <button class="btn btn-primary" type="submit"><i class="bi bi-send"></i>Ajukan berat</button>
         <% } else if (!jemput) { %>
             <input type="hidden" name="aksi" value="terima">
@@ -45,4 +46,14 @@
     <% } %>
 </article>
 <% } %>
+<script>
+    // Estimasi harga = berat x harga per kg, muncul saat driver mengetik
+    document.querySelectorAll('input[data-harga]').forEach(function (input) {
+        var hasil = document.getElementById(input.id.replace('berat', 'estimasi'));
+        input.addEventListener('input', function () {
+            var total = parseFloat(input.value) * parseFloat(input.dataset.harga);
+            hasil.textContent = total > 0 ? 'Rp ' + Math.round(total).toLocaleString('id-ID') : '-';
+        });
+    });
+</script>
 <%@ include file="/WEB-INF/views/partials/driver_footer.jspf" %>
