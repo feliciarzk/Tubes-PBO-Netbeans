@@ -1,9 +1,10 @@
 # SWASH (Smart Wash & Scheduling Hub)
 
-Aplikasi web layanan laundry untuk Tugas Besar Pemrograman Berorientasi Objek. SWASH menangani pemesanan, penjemputan, penimbangan, pembayaran, pengantaran, hingga laporan.
+Aplikasi web layanan laundry antar-jemput untuk Tugas Besar Pemrograman Berorientasi Objek. SWASH menangani pemesanan online maupun di toko, penjemputan, penimbangan, pembayaran, pengantaran, hingga laporan.
 
 ## Daftar Isi
 
+- [Gambaran Aplikasi](#gambaran-aplikasi)
 - [Fitur](#fitur)
 - [Teknologi](#teknologi)
 - [Struktur Project](#struktur-project)
@@ -13,27 +14,37 @@ Aplikasi web layanan laundry untuk Tugas Besar Pemrograman Berorientasi Objek. S
 - [Akun Demo](#akun-demo)
 - [Alur Pesanan](#alur-pesanan)
 - [Screenshot](#screenshot)
+- [Struktur Project dan Controller](#struktur-project-dan-controller-di-netbeans)
 - [Anggota Kelompok](#anggota-kelompok)
+
+## Gambaran Aplikasi
+
+SWASH (Smart Wash & Scheduling Hub) adalah aplikasi laundry berbasis web yang melayani pemesanan online maupun langsung di toko, dengan tiga peran pengguna: **Pelanggan** (membuat dan memantau pesanan), **Admin** (memverifikasi dan mengelola operasional), dan **Driver** (menjemput dan mengantar cucian). Kode awalnya berupa package Java biasa, lalu disambungkan ke frontend JSP dan Servlet dengan tampilan yang diselaraskan dengan project Pemrograman Web.
 
 ## Fitur
 
 ### Pelanggan
-- Registrasi, login, kelola profil, dan hapus akun
-- Membuat pesanan: Cuci Setrika (Rp8.000/kg), Cuci Kering (Rp6.000/kg), Setrika Saja (Rp5.000/kg)
-- Melihat status pesanan dan peta antar jemput
-- Pembayaran dan riwayat pembayaran
+- Registrasi, login, ubah profil, ganti password, dan hapus akun
+- Membuat pesanan antar-jemput atau antar saja: Cuci & Setrika (Rp8.000/kg), Cuci Kering (Rp6.000/kg), Setrika Saja (Rp5.000/kg)
+- Melacak status pesanan dan estimasi tiba
+- Memantau posisi driver di peta dan menghubungi lewat WhatsApp
+- Membayar via Transfer Bank BCA atau QRIS, serta melihat riwayat pembayaran
 
 ### Admin
-- Dashboard dengan grafik dan diagram status pesanan
-- Kelola pesanan online dan offline
-- Kelola driver: tambah driver, tugaskan driver, daftar pickup, dan peta
-- Manajemen shift toko
-- Laporan mingguan, bulanan, dan tahunan
+- Dashboard dengan grafik pendapatan dan diagram status pesanan
+- Kelola pesanan online dan offline, termasuk verifikasi berat dan pembayaran
+- Kelola layanan dan harga
+- Jadwal pickup dan pengantaran
+- Kelola driver: tambah driver, tugaskan driver, dan peta posisi
+- Data pembayaran
+- Manajemen shift (buka dan tutup toko) beserta laporan harian
+- Laporan mingguan, bulanan, dan tahunan dengan unduh Excel
 
 ### Driver
 - Melihat daftar tugas jemput dan antar
 - Input berat cucian
-- Melihat lokasi tugas pada peta
+- Melihat lokasi tugas dan rute pada peta
+- Mengatur status online dan berbagi lokasi
 
 ## Teknologi
 
@@ -67,26 +78,43 @@ Tubes-PBO/
 
 ## Class Diagram
 
-Diagram ringkas hierarki class utama:
+Rancangan class dibuat dengan draw.io.
 
-```mermaid
-classDiagram
-    class User { <<abstract>> }
-    User <|-- Customer
-    User <|-- Admin
-    User <|-- Driver
-    class Tugas { <<abstract>> }
-    Tugas <|-- TugasJemput
-    Tugas <|-- TugasAntar
-    class Laporan { <<abstract>> }
-    Laporan <|-- LaporanPendapatan
-    Laporan <|-- LaporanPesanan
-    class Pembayaran { <<interface>> }
-    Pembayaran <|.. Qris
-    Pembayaran <|.. TransferBank
-    class StatusPesanan { <<enumeration>> }
-    Pesanan --> StatusPesanan
-```
+### Class Diagram Gabungan
+
+![Class Diagram Gabungan](docs/class-gabungan.png)
+
+Warna kotak menandai pembagian fitur tiap anggota.
+
+### Manajemen Akun & Profil
+
+![Manajemen Akun & Profil](docs/class-profil.png)
+
+`User` adalah abstract class yang diwarisi `Customer`, `Admin`, dan `Driver`. `Customer` memiliki `Alamat` (komposisi).
+
+### Pesanan
+
+![Pesanan](docs/class-pesanan.png)
+
+`Pesanan` memakai `Layanan`, dijadwalkan lewat `JadwalPickup`, dan berstatus `StatusPesanan`.
+
+### Pembayaran
+
+![Pembayaran](docs/class-pembayaran.png)
+
+`Qris` dan `TransferBank` mengimplementasikan interface `Pembayaran`; `Tagihan` dibayar lewat interface tersebut.
+
+### Tugas Driver
+
+![Tugas Driver](docs/class-driver.png)
+
+`TugasJemput` dan `TugasAntar` mewarisi abstract class `Tugas`.
+
+### Pengelolaan Admin
+
+![Pengelolaan Admin](docs/class-admin.png)
+
+`LaporanPendapatan` dan `LaporanPesanan` mewarisi abstract class `Laporan`.
 
 ## Penerapan OOP
 
@@ -96,6 +124,8 @@ classDiagram
 | Inheritance | `Customer`, `Admin`, `Driver` mewarisi `User`; `TugasJemput`, `TugasAntar` mewarisi `Tugas`; `LaporanPendapatan`, `LaporanPesanan` mewarisi `Laporan` |
 | Interface | `Pembayaran` diimplementasikan oleh `Qris` dan `TransferBank` |
 | Polymorphism | Objek turunan diperlakukan sebagai tipe induknya, misalnya daftar tugas driver berisi `TugasJemput` dan `TugasAntar` |
+| Composition | `Customer` memiliki `Alamat` |
+| Aggregation | `Laporan` merangkum `Pesanan` |
 | Encapsulation | Data diakses lewat method, misalnya `getTagihan()` dan `getDaftarTugas()` |
 
 ## Cara Menjalankan
@@ -124,19 +154,202 @@ flowchart LR
     A[Dipesan] --> B[Dijadwalkan] --> C[Penjemputan] --> D[Pembayaran] --> E[Diproses] --> F[Pengantaran] --> G[Selesai]
 ```
 
+1. Pelanggan membuat pesanan.
+2. Admin menugaskan driver.
+3. Driver menjemput, menimbang, dan memasukkan berat.
+4. Admin memverifikasi berat dan harga, lalu tagihan diteruskan ke pelanggan.
+5. Pelanggan membayar, lalu admin memverifikasi pembayaran.
+6. Cucian diproses, diantar, dan selesai setelah diterima.
+
+Pada jasa **antar saja**, cucian diserahkan langsung ke toko dan hanya diantar setelah selesai. Pesanan pelanggan yang datang ke toko diinput admin sebagai **pesanan offline** agar masuk laporan.
+
 ## Screenshot
 
-### Login
-![Login](docs/login.png)
+Seluruh tampilan memakai data dummy.
 
-### Dashboard Pelanggan
+### Login dan Register
+
+#### Halaman Login
+
+![Halaman Login](docs/login.png)
+
+Form email dan password. Setelah berhasil masuk, pengguna diarahkan ke dashboard sesuai perannya.
+
+#### Halaman Register
+
+![Halaman Register](docs/register.png)
+
+Pembuatan akun baru dengan nama, email, password, dan konfirmasi password.
+
+### Pelanggan
+
+#### Dashboard Pelanggan
+
 ![Dashboard Pelanggan](docs/pelanggan.png)
 
-### Dashboard Admin
+Kartu ringkasan (pesanan aktif, jadwal terdekat, jumlah yang perlu dibayar, total pesanan), pelacakan tahapan beserta estimasi tiba, detail pesanan, dan tabel pesanan berjalan.
+
+#### Buat Pesanan
+
+![Buat Pesanan](docs/buat-pesanan.png)
+
+Pilih layanan, jenis jasa (antar-jemput atau antar saja), tanggal dan jam pickup, serta alamat dari profil atau alamat lain.
+
+#### Pesanan Saya
+
+![Pesanan Saya](docs/pesanan-saya.png)
+
+Daftar semua pesanan dengan berat, total, estimasi tiba, dan lencana status, termasuk penanda terlambat.
+
+#### Antar Jemput
+
+![Antar Jemput](docs/antar-jemput.png)
+
+Progres penjemputan atau pengantaran, estimasi kedatangan, peta posisi driver, serta tombol chat dan telepon ke WhatsApp driver.
+
+#### Pembayaran
+
+![Pembayaran](docs/pembayaran.png)
+
+Tagihan yang menunggu dibayar dengan pilihan metode, serta riwayat pembayaran.
+
+#### Profil Pelanggan
+
+![Profil Pelanggan](docs/profil-pelanggan.png)
+
+Ubah nama dan nomor HP serta ganti password. Email dan kode pelanggan dikunci.
+
+### Admin
+
+#### Dashboard Admin
+
 ![Dashboard Admin](docs/admin.png)
 
-### Beranda Driver
+Total pesanan, pesanan yang perlu tindakan, berjalan, dan selesai, tabel Perlu Tindakan, jadwal driver, serta pendapatan.
+
+#### Grafik dan Status Pesanan
+
+![Grafik dan Status Pesanan](docs/admin-grafik.png)
+
+Perbandingan pendapatan, pesanan terbaru, dan diagram donat status pesanan.
+
+#### Kelola Pesanan
+
+![Kelola Pesanan](docs/kelola-pesanan.png)
+
+Semua pesanan online dan offline dengan filter, pencarian, tombol aksi sesuai status, tambah pesanan offline, ekspor CSV, dan cetak.
+
+#### Jadwal Pickup
+
+![Jadwal Pickup](docs/jadwal-pickup.png)
+
+Jadwal penjemputan dan pengantaran beserta driver dan statusnya.
+
+#### Kelola Driver
+
+![Kelola Driver](docs/kelola-driver.png)
+
+Ringkasan jumlah driver, tambah akun driver, daftar driver, dan peta posisi.
+
+#### Penugasan Driver
+
+![Penugasan Driver](docs/penugasan-driver.png)
+
+Menugaskan driver ke pesanan dan melihat daftar pickup.
+
+#### Data Pembayaran
+
+![Data Pembayaran](docs/data-pembayaran.png)
+
+Memantau transaksi lunas dan belum lunas beserta total pendapatan.
+
+#### Manajemen Shift
+
+![Manajemen Shift](docs/shift.png)
+
+Buka dan tutup toko serta laporan harian.
+
+#### Laporan (Ringkasan)
+
+![Laporan (Ringkasan)](docs/laporan.png)
+
+Laporan mingguan, bulanan, atau tahunan dengan tombol Unduh Excel.
+
+#### Laporan (Rincian)
+
+![Laporan (Rincian)](docs/laporan-rincian.png)
+
+Rincian per layanan, status, jenis jasa, metode pembayaran, dan kinerja driver.
+
+#### Profil Admin
+
+![Profil Admin](docs/profil-admin.png)
+
+Ubah nama dan nomor HP, ganti password, dan keluar.
+
+### Driver (tampilan mobile)
+
+#### Beranda Driver
+
 <img src="docs/driver.png" alt="Beranda Driver" width="320">
+
+Saklar status Online untuk berbagi lokasi, ringkasan tugas, dan tugas berikutnya.
+
+#### Peta Driver
+
+<img src="docs/driver-peta.png" alt="Peta Driver" width="320">
+
+Titik jemput, titik antar, outlet, dan posisi driver.
+
+#### Profil Driver
+
+<img src="docs/driver-profil.png" alt="Profil Driver" width="320">
+
+Data driver dan kendaraan, hanya dapat dilihat karena dikelola admin.
+
+#### Pengaturan Driver
+
+<img src="docs/driver-pengaturan.png" alt="Pengaturan Driver" width="320">
+
+Pengaturan berbagi lokasi dan tampilan peta.
+
+## Struktur Project dan Controller di NetBeans
+
+### Struktur Project
+
+![Struktur Project](docs/struktur.png)
+
+Pola MVC dengan class model per modul di Source Packages, servlet di package `controller`, dan JSP di `WEB-INF/views`. Project berhasil di-build dan dijalankan di Tomcat.
+
+### ProfilServlet
+
+![ProfilServlet](docs/profil-servlet.png)
+
+URL `/profil`. Satu servlet melayani profil ketiga peran dan mengarahkan ke JSP sesuai peran. Pengguna yang belum login dialihkan ke `/login`.
+
+### PesananServlet
+
+![PesananServlet](docs/pesanan-servlet.png)
+
+Mengurus daftar, pembuatan, detail, dan pembatalan pesanan serta halaman antar jemput. Hanya untuk pelanggan.
+
+### PembayaranServlet
+
+![PembayaranServlet](docs/pembayaran-servlet.png)
+
+Mengurus daftar tagihan (`/customer/tagihan`) dan proses pembayaran. Hanya untuk pelanggan.
+
+### DriverServlet
+
+![DriverServlet](docs/driver-servlet.png)
+
+Mengurus tugas, lokasi, peta, dan pengaturan driver. Hanya untuk driver.
+
+### AdminServlet
+
+![AdminServlet](docs/admin-servlet.png)
+
+Satu servlet untuk seluruh fitur admin: pesanan, layanan, laporan, jadwal, driver, pembayaran, dan shift.
 
 ## Anggota Kelompok
 
