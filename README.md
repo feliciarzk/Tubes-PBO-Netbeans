@@ -14,7 +14,6 @@ Aplikasi web layanan laundry antar-jemput untuk Tugas Besar Pemrograman Berorien
 - [Akun Demo](#akun-demo)
 - [Alur Pesanan](#alur-pesanan)
 - [Screenshot](#screenshot)
-- [Struktur Project dan Controller](#struktur-project-dan-controller-di-netbeans)
 - [Pengujian SonarQube](#pengujian-sonarqube)
 - [Anggota Kelompok](#anggota-kelompok)
 
@@ -87,35 +86,40 @@ Rancangan class dibuat dengan draw.io.
 
 Warna kotak menandai pembagian fitur tiap anggota.
 
-### Manajemen Akun & Profil
+<details>
+<summary><b>Class diagram per fitur</b> (klik untuk membuka)</summary>
+
+#### Manajemen Akun & Profil
 
 ![Manajemen Akun & Profil](docs/class-profil.png)
 
 `User` adalah abstract class yang diwarisi `Customer`, `Admin`, dan `Driver`. `Customer` memiliki `Alamat` (komposisi).
 
-### Pesanan
+#### Pesanan
 
 ![Pesanan](docs/class-pesanan.png)
 
 `Pesanan` memakai `Layanan`, dijadwalkan lewat `JadwalPickup`, dan berstatus `StatusPesanan`.
 
-### Pembayaran
+#### Pembayaran
 
 ![Pembayaran](docs/class-pembayaran.png)
 
 `Qris` dan `TransferBank` mengimplementasikan interface `Pembayaran`; `Tagihan` dibayar lewat interface tersebut.
 
-### Tugas Driver
+#### Tugas Driver
 
 ![Tugas Driver](docs/class-driver.png)
 
 `TugasJemput` dan `TugasAntar` mewarisi abstract class `Tugas`.
 
-### Pengelolaan Admin
+#### Pengelolaan Admin
 
 ![Pengelolaan Admin](docs/class-admin.png)
 
 `LaporanPendapatan` dan `LaporanPesanan` mewarisi abstract class `Laporan`.
+
+</details>
 
 ## Penerapan OOP
 
@@ -168,27 +172,38 @@ Pada jasa **antar saja**, cucian diserahkan langsung ke toko dan hanya diantar s
 
 Seluruh tampilan memakai data dummy.
 
-### Login dan Register
-
-#### Halaman Login
+### Halaman Login
 
 ![Halaman Login](docs/login.png)
 
 Form email dan password. Setelah berhasil masuk, pengguna diarahkan ke dashboard sesuai perannya.
+
+### Dashboard Pelanggan
+
+![Dashboard Pelanggan](docs/pelanggan.png)
+
+Kartu ringkasan (pesanan aktif, jadwal terdekat, jumlah yang perlu dibayar, total pesanan), pelacakan tahapan beserta estimasi tiba, detail pesanan, dan tabel pesanan berjalan.
+
+### Dashboard Admin
+
+![Dashboard Admin](docs/admin.png)
+
+Total pesanan, pesanan yang perlu tindakan, berjalan, dan selesai, tabel Perlu Tindakan, jadwal driver, serta pendapatan.
+
+### Beranda Driver
+
+<img src="docs/driver.png" alt="Beranda Driver" width="320">
+
+Saklar status Online untuk berbagi lokasi, ringkasan tugas, dan tugas berikutnya.
+
+<details>
+<summary><b>Tampilan lainnya: Pelanggan</b> (klik untuk membuka)</summary>
 
 #### Halaman Register
 
 ![Halaman Register](docs/register.png)
 
 Pembuatan akun baru dengan nama, email, password, dan konfirmasi password.
-
-### Pelanggan
-
-#### Dashboard Pelanggan
-
-![Dashboard Pelanggan](docs/pelanggan.png)
-
-Kartu ringkasan (pesanan aktif, jadwal terdekat, jumlah yang perlu dibayar, total pesanan), pelacakan tahapan beserta estimasi tiba, detail pesanan, dan tabel pesanan berjalan.
 
 #### Buat Pesanan
 
@@ -220,13 +235,10 @@ Tagihan yang menunggu dibayar dengan pilihan metode, serta riwayat pembayaran.
 
 Ubah nama dan nomor HP serta ganti password. Email dan kode pelanggan dikunci.
 
-### Admin
+</details>
 
-#### Dashboard Admin
-
-![Dashboard Admin](docs/admin.png)
-
-Total pesanan, pesanan yang perlu tindakan, berjalan, dan selesai, tabel Perlu Tindakan, jadwal driver, serta pendapatan.
+<details>
+<summary><b>Tampilan lainnya: Admin</b> (klik untuk membuka)</summary>
 
 #### Grafik dan Status Pesanan
 
@@ -288,13 +300,10 @@ Rincian per layanan, status, jenis jasa, metode pembayaran, dan kinerja driver.
 
 Ubah nama dan nomor HP, ganti password, dan keluar.
 
-### Driver (tampilan mobile)
+</details>
 
-#### Beranda Driver
-
-<img src="docs/driver.png" alt="Beranda Driver" width="320">
-
-Saklar status Online untuk berbagi lokasi, ringkasan tugas, dan tugas berikutnya.
+<details>
+<summary><b>Tampilan lainnya: Driver</b> (klik untuk membuka)</summary>
 
 #### Peta Driver
 
@@ -314,43 +323,7 @@ Data driver dan kendaraan, hanya dapat dilihat karena dikelola admin.
 
 Pengaturan berbagi lokasi dan tampilan peta.
 
-## Struktur Project dan Controller di NetBeans
-
-### Struktur Project
-
-![Struktur Project](docs/struktur.png)
-
-Pola MVC dengan class model per modul di Source Packages, servlet di package `controller`, dan JSP di `WEB-INF/views`. Project berhasil di-build dan dijalankan di Tomcat.
-
-### ProfilServlet
-
-![ProfilServlet](docs/profil-servlet.png)
-
-URL `/profil`. Satu servlet melayani profil ketiga peran dan mengarahkan ke JSP sesuai peran. Pengguna yang belum login dialihkan ke `/login`.
-
-### PesananServlet
-
-![PesananServlet](docs/pesanan-servlet.png)
-
-Mengurus daftar, pembuatan, detail, dan pembatalan pesanan serta halaman antar jemput. Hanya untuk pelanggan.
-
-### PembayaranServlet
-
-![PembayaranServlet](docs/pembayaran-servlet.png)
-
-Mengurus daftar tagihan (`/customer/tagihan`) dan proses pembayaran. Hanya untuk pelanggan.
-
-### DriverServlet
-
-![DriverServlet](docs/driver-servlet.png)
-
-Mengurus tugas, lokasi, peta, dan pengaturan driver. Hanya untuk driver.
-
-### AdminServlet
-
-![AdminServlet](docs/admin-servlet.png)
-
-Satu servlet untuk seluruh fitur admin: pesanan, layanan, laporan, jadwal, driver, pembayaran, dan shift.
+</details>
 
 ## Pengujian SonarQube
 
@@ -370,13 +343,18 @@ Issue Reliability yang diperbaiki:
 
 Code coverage tidak diukur karena tidak tersedia pada analisis otomatis.
 
-### Sebelum Perbaikan
-
-![SonarQube sebelum perbaikan](docs/sonarqube-sebelum.png)
-
 ### Sesudah Perbaikan
 
 ![SonarQube sesudah perbaikan](docs/sonarqube-sesudah.png)
+
+<details>
+<summary><b>Hasil sebelum perbaikan</b> (klik untuk membuka)</summary>
+
+#### Sebelum Perbaikan
+
+![SonarQube sebelum perbaikan](docs/sonarqube-sebelum.png)
+
+</details>
 
 ## Anggota Kelompok
 
