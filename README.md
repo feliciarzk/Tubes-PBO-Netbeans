@@ -15,6 +15,7 @@ Aplikasi web layanan laundry antar-jemput untuk Tugas Besar Pemrograman Berorien
 - [Alur Pesanan](#alur-pesanan)
 - [Screenshot](#screenshot)
 - [Struktur Project dan Controller](#struktur-project-dan-controller-di-netbeans)
+- [Pengujian SonarQube](#pengujian-sonarqube)
 - [Anggota Kelompok](#anggota-kelompok)
 
 ## Gambaran Aplikasi
@@ -350,6 +351,32 @@ Mengurus tugas, lokasi, peta, dan pengaturan driver. Hanya untuk driver.
 ![AdminServlet](docs/admin-servlet.png)
 
 Satu servlet untuk seluruh fitur admin: pesanan, layanan, laporan, jadwal, driver, pembayaran, dan shift.
+
+## Pengujian SonarQube
+
+Kualitas kode diuji dengan **SonarQube Cloud** (analisis otomatis) pada branch `master`, 23 Desember 2026, dengan 8,6k baris kode.
+
+| Aspek | Sebelum perbaikan | Sesudah perbaikan |
+|---|---|---|
+| Quality Gate | Passed | **Passed** |
+| Security | 0 issue (A) | **0 issue (A)** |
+| Reliability | 6 issue (C) | **0 issue (A)** |
+| Maintainability | 0 issue (A) | **0 issue (A)** |
+| Duplications | 0,0% | **0,0%** |
+
+Issue Reliability yang diperbaiki:
+- Kolom isian di halaman admin Layanan dan Pesanan dihubungkan dengan label.
+- Penanganan error ditambahkan pada fitur salin di halaman pembayaran.
+
+Code coverage tidak diukur karena tidak tersedia pada analisis otomatis.
+
+### Sebelum Perbaikan
+
+![SonarQube sebelum perbaikan](docs/sonarqube-sebelum.png)
+
+### Sesudah Perbaikan
+
+![SonarQube sesudah perbaikan](docs/sonarqube-sesudah.png)
 
 ## Anggota Kelompok
 
