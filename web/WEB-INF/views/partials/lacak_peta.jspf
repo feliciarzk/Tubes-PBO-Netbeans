@@ -1,0 +1,15 @@
+<%-- Peta lacak: hanya tampil saat driver sedang menjemput atau mengantar. Butuh variabel "pesananPeta". --%>
+<%  driver.Tugas jalan = Ui.tugasJalan(pesananPeta);
+    if (jalan != null) {
+        driver.Lokasi tujuan = Ui.lokasiAlamat(pesananPeta.getAlamatPickup().getAlamatLengkap());
+        driver.Lokasi posisi = jalan.getDriver().getLokasi();
+        String penanda = Ui.titik(tujuan, "dest", "Alamatmu");
+        if (posisi != null) {
+            penanda += "," + Ui.titik(posisi, "driver", "Driver");
+        }
+%>
+<% if (posisi != null) { double km = posisi.hitungJarak(tujuan); %>
+<div class="trip-eta"><span class="live-dot"></span>Sekitar <%= String.format(java.util.Locale.US, "%.1f", km) %> km lagi, &plusmn; <%= Math.max(1, Math.round(km / 25 * 60)) %> menit</div>
+<% } %>
+<div class="map-box" data-map="<%= H.e("[" + penanda + "]") %>"></div>
+<% } %>

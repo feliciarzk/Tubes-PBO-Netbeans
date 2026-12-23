@@ -1,0 +1,93 @@
+<%@ page import="java.util.*, profil.User, profil.Admin, profil.Driver, pesanan.Pesanan, pesanan.StatusPesanan, pesanan.Layanan, pembayaran.Tagihan, driver.Tugas, driver.TugasAntar, driver.TugasJemput, repository.PesananRepository, util.H, util.Ui" %>
+<% Admin me = (Admin) session.getAttribute("user"); %>
+<%
+    String ctx = request.getContextPath();
+    String flashOk = (String) session.getAttribute("flashOk");
+    String flashErr = (String) session.getAttribute("flashErr");
+    session.removeAttribute("flashOk");
+    session.removeAttribute("flashErr");
+%>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= H.e(pageTitle) %> | SWASH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="<%= ctx %>/css/customer.css">
+    <link rel="stylesheet" href="<%= ctx %>/css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+<aside class="sidebar">
+    <a href="<%= ctx %>/admin/dashboard" class="admin-brand" aria-label="SWASH"><svg class="brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M24 3C19 11 8 20 8 30a16 16 0 0 0 32 0C40 20 29 11 24 3Z" fill="currentColor"/>
+            <path d="M30 17c-2 4-8 7-8 13 0 4 3 7 7 7 3 0 5-2 6-5" stroke="white" stroke-width="3" stroke-linecap="round"/>
+            <path d="M17 26c-2 2-3 5-2 8 1 4 5 7 10 7" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        </svg><span class="brand-copy"><strong>SWASH</strong><small>Laundry Service</small></span></a>
+    <p class="sidebar-label">MENU UTAMA</p>
+    <nav class="sidebar-nav">
+    <% String[][] menu = {{"dashboard","Dashboard"},{"pesanan","Pesanan"},{"jadwal","Jadwal Pickup"},{"driver","Driver"},{"pembayaran","Pembayaran"},{"shift","Manajemen Shift"},{"laporan","Laporan"}};
+       for (String[] m : menu) { %>
+        <a href="<%= ctx %>/admin/<%= m[0] %>" class="sidebar-link <%= menuAktif.equals(m[0]) ? "active" : "" %>"><%= m[1] %></a>
+    <% } %>
+    </nav>
+    <div class="sidebar-bottom">
+        <div class="account">
+            <div class="account-menu" id="accountMenu" role="menu" hidden>
+                <a href="<%= ctx %>/profil" role="menuitem">Profil</a>
+                <a href="<%= ctx %>/logout" role="menuitem">Keluar</a>
+            </div>
+            <button type="button" class="admin-profile account-trigger" aria-haspopup="menu" aria-expanded="false">
+                <div class="profile-avatar">A</div>
+                <div><strong><%= H.e(me.getNama()) %></strong><small>Administrator</small></div>
+                <svg class="account-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+            </button>
+        </div>
+        <a href="<%= ctx %>/" class="back-home">Kembali ke halaman utama</a>
+    </div>
+</aside>
+<main class="admin-main">
+<%
+    List<Pesanan> perluNotif = new ArrayList<>();
+    for (Pesanan np : PesananRepository.findAll()) {
+        if (Ui.perluTindakan(np)) perluNotif.add(np);
+    }
+%>
+<header class="admin-topbar">
+    <div><span class="topbar-label">SWASH / ADMIN</span><h1><%= H.e(pageTitle) %></h1></div>
+    <div class="topbar-actions">
+        <details class="notification-menu">
+            <summary class="icon-button" aria-label="Lihat notifikasi" title="Notifikasi">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M10 21h4"/>
+                </svg>
+                <span class="notif-count" <%= perluNotif.isEmpty() ? "hidden" : "" %>><%= perluNotif.size() %></span>
+            </summary>
+            <div class="notification-dropdown">
+                <div class="notification-heading">
+                    <strong>Notifikasi</strong>
+                    <span><span><%= perluNotif.size() %></span> perlu tindakan</span>
+                </div>
+                <div>
+                <% if (perluNotif.isEmpty()) { %>
+                    <p class="notification-empty">Tidak ada pesanan yang perlu ditindaklanjuti.</p>
+                <% } else { for (Pesanan np : perluNotif) { %>
+                    <a class="notification-item" href="<%= ctx %>/admin/pesanan">
+                        <span class="notification-dot"></span>
+                        <span>
+                            <strong><%= H.e(np.getKode()) %> · <%= H.e(np.getCustomer().getNama()) %></strong>
+                            <small><%= H.e(Ui.labelAdmin(np)) %> — <%= H.e(Ui.aksiAdmin(np)) %></small>
+                        </span>
+                    </a>
+                <% } } %>
+                </div>
+                <a class="notification-footer" href="<%= ctx %>/admin/pesanan">Lihat semua pesanan</a>
+            </div>
+        </details>
+    </div>
+</header>
+<% if (flashOk != null) { %><div class="od-flash show"><%= H.e(flashOk) %></div><% } %>
+<% if (flashErr != null) { %><div class="profile-alert error" role="alert"><%= H.e(flashErr) %></div><% } %>

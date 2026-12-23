@@ -1,0 +1,12 @@
+<footer class="admin-footer"><span>SWASH Laundry Service</span><span>Dashboard Admin</span></footer>
+</main>
+</div>
+<script>
+(function () {
+    var t = document.querySelector('.account-trigger'), m = document.getElementById('accountMenu');
+    t.addEventListener('click', function (e) { e.stopPropagation(); m.hidden = !m.hidden; t.setAttribute('aria-expanded', !m.hidden); });
+    document.addEventListener('click', function () { m.hidden = true; });
+})();
+</script>
+</body>
+</html>

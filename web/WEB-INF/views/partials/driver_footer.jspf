@@ -1,0 +1,10 @@
+</main>
+<nav class="bottom-nav" aria-label="Menu driver"><div class="driver-wrap bottom-inner">
+    <a href="<%= ctx %>/driver/dashboard" class="bottom-link <%= menuAktif.equals("dashboard") ? "active" : "" %>"><i class="bi bi-house-door"></i>Beranda</a>
+    <a href="<%= ctx %>/driver/peta" class="bottom-link <%= menuAktif.equals("peta") ? "active" : "" %>"><i class="bi bi-map"></i>Peta</a>
+    <a href="<%= ctx %>/profil" class="bottom-link <%= menuAktif.equals("profil") ? "active" : "" %>"><i class="bi bi-person"></i>Profil</a>
+    <a href="<%= ctx %>/driver/pengaturan" class="bottom-link <%= menuAktif.equals("pengaturan") ? "active" : "" %>"><i class="bi bi-gear"></i>Pengaturan</a>
+</div></nav>
+<script src="<%= ctx %>/js/driver.js" data-ctx="<%= ctx %>"></script>
+</body>
+</html>
