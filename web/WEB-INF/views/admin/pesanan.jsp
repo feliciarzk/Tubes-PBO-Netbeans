@@ -82,7 +82,7 @@
                 <h3>ACC &amp; Atur Jam <%= kode %></h3>
                 <p class="od-sub"><%= H.e(p.getCustomer().getNama()) %> · <%= H.format(p.getJadwal().getTanggal(), "dd MMM yyyy") %></p>
                 <input type="hidden" name="kode" value="<%= kode %>">
-                <div class="od-field od-space-top"><label>Jam penjemputan</label><select name="slot" aria-label="Jam penjemputan"><% for (String s : pesanan.JadwalPickup.SLOT) { %><option value="<%= s %>" <%= s.equals(p.getJadwal().getSlot()) ? "selected" : "" %>><%= H.slot(s) %></option><% } %></select></div>
+                <div class="od-field od-space-top"><label for="slot-<%= kode %>">Jam penjemputan</label><select id="slot-<%= kode %>" name="slot"><% for (String s : pesanan.JadwalPickup.SLOT) { %><option value="<%= s %>" <%= s.equals(p.getJadwal().getSlot()) ? "selected" : "" %>><%= H.slot(s) %></option><% } %></select></div>
                 <div class="od-foot"><button type="button" class="od-btn ghost lg" data-tutup>Batal</button><button type="submit" class="od-btn lg">ACC Pesanan</button></div>
             </form>
         </template>
@@ -102,7 +102,7 @@
                 <h3>Kirim Antar <%= kode %></h3>
                 <p class="od-sub"><%= H.e(p.getCustomer().getNama()) %> · <%= H.e(p.getAlamatPickup().getAlamatLengkap()) %></p>
                 <input type="hidden" name="kode" value="<%= kode %>">
-                <div class="od-field od-space-top"><label>Driver</label><select name="driver" required aria-label="Pilih driver"><option value="">Pilih driver</option><% for (Driver dr : drivers) { %><option value="<%= H.e(dr.getKode()) %>"><%= H.e(dr.getNama()) %></option><% } %></select></div>
+                <div class="od-field od-space-top"><label for="driver-<%= kode %>">Driver</label><select id="driver-<%= kode %>" name="driver" required><option value="">Pilih driver</option><% for (Driver dr : drivers) { %><option value="<%= H.e(dr.getKode()) %>"><%= H.e(dr.getNama()) %></option><% } %></select></div>
                 <div class="od-foot"><button type="button" class="od-btn ghost lg" data-tutup>Batal</button><button type="submit" class="od-btn lg">Tugaskan</button></div>
             </form>
         </template>

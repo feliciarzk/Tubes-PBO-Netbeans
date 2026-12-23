@@ -111,6 +111,9 @@
                     navigator.clipboard.writeText(btn.dataset.copy).then(function () {
                         btn.textContent = 'Tersalin';
                         setTimeout(function () { btn.textContent = 'Salin'; }, 1500);
+                    }).catch(function () {
+                        btn.textContent = 'Gagal menyalin';
+                        setTimeout(function () { btn.textContent = 'Salin'; }, 1500);
                     });
                 });
             });

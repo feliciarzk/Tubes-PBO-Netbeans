@@ -2271,3 +2271,5 @@ a.od-btn { text-decoration: none; }
 .admin-main > .drv-grid { margin-bottom: 0; }
 .dashboard-grid .orders-fit th, .dashboard-grid .orders-fit td { padding-left: 7px; padding-right: 7px; }
 @media (min-width: 1101px) { .dashboard-grid { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
